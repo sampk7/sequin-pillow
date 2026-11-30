@@ -1,0 +1,52 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Signing comes from GitHub secrets (see README). Without them the build
+// still works but uses a throw-away debug key that Google Play won't accept.
+def keystorePath = System.getenv("SIGNING_KEYSTORE")
+def hasUploadKey = keystorePath != null && !keystorePath.isEmpty()
+
+android {
+    namespace 'com.mermaidsequin.pillow'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "com.mermaidsequin.pillow"
+        minSdk 26
+        targetSdk 36
+        // every GitHub build gets a higher number, so updates are accepted by Play
+        versionCode((System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger())
+        versionName "1.0." + (System.getenv("GITHUB_RUN_NUMBER") ?: "0")
+    }
+
+    signingConfigs {
+        upload {
+            if (hasUploadKey) {
+                storeFile file(keystorePath)
+                storePassword System.getenv("SIGNING_PASSWORD")
+                keyAlias System.getenv("SIGNING_ALIAS") ?: "upload"
+                keyPassword System.getenv("SIGNING_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            signingConfig hasUploadKey ? signingConfigs.upload : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        checkReleaseBuilds = false
+        abortOnError = false
+    }
+}

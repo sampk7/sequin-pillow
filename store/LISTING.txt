@@ -1,0 +1,26 @@
+APP NAME (max 30 chars)
+Sequin Pillow
+
+SHORT DESCRIPTION (max 80 chars)
+Swipe the shiny gold sequins to white and back, just like a real mermaid pillow.
+
+FULL DESCRIPTION
+Remember those mermaid sequin pillows you couldn't stop brushing? Now there's one on your phone.
+
+Sequin Pillow fills your whole screen with shiny, life-sized flip sequins. Swipe right and the gold flips to white. Swipe left and it flips back. Draw hearts, write your name, or just keep brushing.
+
+• Life-sized 5 mm sequins, drawn at your screen's full resolution
+• Polished gold that catches the light as you tilt your phone
+• Every swipe direction has its own vibration: crisp to the right, soft rolling to the left, gritty going up, silky going down, and blended on diagonals
+• No sound, no ads, no menus, no internet. Just the pillow.
+
+CATEGORY: Entertainment
+CONTACT EMAIL: (your email)
+PRIVACY POLICY URL: https://github.com/<your-username>/<repo-name>/blob/main/PRIVACY.md
+
+APP CONTENT ANSWERS
+- Ads: No
+- Data safety: No data collected, no data shared
+- Content rating questionnaire: no violence, no sexual content, no user interaction / chat, no purchases (Everyone)
+- Target audience: 13 and up (choosing under 13 brings extra Families-policy rules)
+- Government app / financial features / health: No
